@@ -536,7 +536,7 @@ class Request(dict):
                     # Get the parameters from the header.
                     header_params = cls._split_header(auth_header)
                     parameters.update(header_params)
-                except:
+                except Exception:
                     raise Error('Unable to parse OAuth parameters from '
                         'Authorization header.')
  
@@ -733,7 +733,7 @@ class Server(object):
         """Return the version of the request for this server."""
         try:
             version = request.get_parameter('oauth_version')
-        except:
+        except Exception:
             version = OAUTH_VERSION
 
         return version
